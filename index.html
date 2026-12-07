@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b2a91">
+  <title>Bologna Academic System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">B</div>
+      <p class="eyebrow">BOLOGNA ACADEMIC SYSTEM</p>
+      <h1 data-i18n="welcome">النظام الأكاديمي</h1>
+      <p class="muted" data-i18n="loginHint">منصة تعليمية لإدارة المسيرة الأكاديمية</p>
+      <div class="language-switch"><button onclick="setLanguage('ar')">العربية</button><button onclick="setLanguage('en')">English</button></div>
+      <label data-i18n="role">نوع الحساب</label>
+      <select id="loginRole">
+        <option value="student">طالب / Student</option>
+        <option value="teacher">دكتور / Instructor</option>
+        <option value="admin">إدارة / Admin</option>
+      </select>
+      <label data-i18n="username">اسم المستخدم</label>
+      <input id="loginName" value="Ali Saady" autocomplete="username">
+      <label data-i18n="password">كلمة المرور</label>
+      <input id="loginPassword" type="password" value="demo123" autocomplete="current-password">
+      <button class="primary wide" onclick="login()" data-i18n="signIn">تسجيل الدخول</button>
+      <p class="demo-note">نسخة تجريبية: اختر نوع الحساب واستخدم كلمة المرور <b>demo123</b>.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="brand-mark small">B</span><div><b>BOLOGNA</b><small>Academic System</small></div></div>
+      <div class="user-mini"><div class="avatar" id="sideAvatar">A</div><div><b id="sideName">Ali Saady</b><small id="sideRole">Student</small></div></div>
+      <nav id="mainNav"></nav>
+      <button class="logout" onclick="logout()">↪ <span data-i18n="logout">تسجيل الخروج</span></button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">ACADEMIC PORTAL</p><h2 id="pageTitle">لوحة التحكم</h2></div>
+        <div class="top-actions"><button class="icon-btn" onclick="toggleTheme()" title="تبديل المظهر">◐</button><button class="language-pill" onclick="toggleLanguage()">AR / EN</button><div class="avatar" id="topAvatar">A</div></div>
+      </header>
+      <section id="view" class="view"></section>
+      <footer>BOLOGNA ACADEMIC SYSTEM <span>•</span> Educational prototype</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
